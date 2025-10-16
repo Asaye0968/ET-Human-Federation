@@ -1,39 +1,56 @@
-// App.js
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from './components/Header';
-import HeroSection from './components/Hero';
 import Footer from './components/Footer';
-import Services from './components/Services';
-// Import your other components
 
+// Page Components
+import HeroSection from './components/Hero';
+import Services from './components/Services';
+import WhoWeAre from './components/WhoWeAre';
+import DevelopmentPage from './components/DevelopmentPage';
+import Contact from './components/Contact';
+import ProgramsPage from './components/ProgramsPage';
+import About from './components/About';
+import NewsEventsPage from './components/NewsEventsPage';
+import History from './components/History';
+import Leadership from './components/Leadership';
+import MissionVision from './components/MissionVision';
 function App() {
   return (
-              <div className="min-h-screen flex flex-col">
-
     <Router>
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        
+        <main className="flex-grow">
+          <Routes>
+            {/* Home Page */}
+            <Route
+              path="/"
+              element={
+                <>
+                  <HeroSection />
+                  <Services />
+                  <WhoWeAre />
+                  <Contact/>
+                </>
+              }
+            />
 
-      <Header />
-            <main className="flex-grow">
-
-      <HeroSection/>
-      <Services/>
-        </main>
-      <Footer/>
-      <Routes>
-        {/* <Route path="/" element={<Home />} />
-        <Route path="/history" element={<History />} />
+            {/* Development Page */}
+            <Route path="/About" element={<About />} />
+            <Route path="/programs" element={<ProgramsPage />} />
+            <Route path="/development" element={<DevelopmentPage />} />
+            <Route path="/news-events" element={<NewsEventsPage />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/history" element={<History />} />
         <Route path="/leadership" element={<Leadership />} />
-        <Route path="/mission" element={<Mission />} />
-        <Route path="/programs" element={<Programs />} />
-        <Route path="/news" element={<News />} />
-        <Route path="/resources" element={<Resources />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/donate" element={<Donate />} /> */}
-      </Routes>
+        <Route path="/mission" element={<MissionVision />} />
+          </Routes>
+        </main>
+
+        <Footer />
+      </div>
     </Router>
-        </div>
-          
   );
 }
 

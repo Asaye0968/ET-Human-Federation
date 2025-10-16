@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import logo from'../assets/logo.png'
 import { FaFacebook, FaTwitter, FaInstagram, FaEnvelope, FaPhone, FaChevronDown, FaBars, FaTimes, FaHeart } from 'react-icons/fa';
 
 const Header = () => {
@@ -13,10 +14,10 @@ const Header = () => {
 
   const navItems = [
     { path: '/', label: 'Home' },
-    { path: '/about', label: 'About Us', dropdown: true },
+    { path: '/About', label: 'About Us', dropdown: true },
     { path: '/programs', label: 'Programs' },
-    { path: '/news', label: 'News & Events' },
-    { path: '/resources', label: 'Resources' },
+    { path: '/news-events', label: 'News & Events' },
+    { path: '/development', label: 'development' },
     { path: '/contact', label: 'Contact' },
   ];
 
@@ -29,12 +30,12 @@ const Header = () => {
   return (
     <>
       {/* Top Header Bar */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 px-4 shadow-lg sticky top-0 z-50 ">
+      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 px-4 shadow-lg sticky top-0 z-50  ">
         <div className="container mx-auto flex flex-col md:flex-row justify-between items-center text-sm">
           {/* Contact Info */}
           <div className="flex flex-wrap justify-center md:justify-start gap-4 md:gap-6 mb-2 md:mb-0">
             <div className="flex items-center gap-2 group">
-              <FaEnvelope className="text-blue-200 group-hover:text-white transition-colors duration-300 transform group-hover:scale-110" />
+              <FaEnvelope className="text-blue-200 group-hover:text-white transition-colors duration-300 transform group-hover:scale-110 ml-14" />
               <span className="group-hover:text-blue-100 transition-colors duration-300">
                 info@ethiopianwomansfederation.org
               </span>
@@ -100,26 +101,28 @@ const Header = () => {
               onMouseEnter={() => setHoveredNav('logo')}
               onMouseLeave={() => setHoveredNav(null)}
             >
-              <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-700 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-xl">
-                EWF
-              </div>
+              <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-100 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg transition-all duration-500 transform group-hover:scale-110 group-hover:rotate-6 group-hover:shadow-xl">
+              {/* <img className='w-auto h-10' src={''} alt="" /> */}
+ <span className="text-4xl  md:text-sm font-extrabold italic text-transparent bg-clip-text bg-gradient-to-r from-white-200 via-purple-800 to-blue-500 drop-shadow-lg">
+        EWF
+      </span>              </div>
               <div className="hidden md:block">
-                <h1 className="text-xl font-bold text-gray-800 group-hover:text-green-600 transition-colors duration-300">
-                  Ethiopian Women's Federation
+                <h1 className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
+የኢትዮጵያ ሴቶች ፌዴሬሽን
                 </h1>
-                <p className="text-sm text-gray-600 group-hover:text-green-500 transition-colors duration-300">
+                <p className="text-sm text-gray-600 group-hover:text-blue-500 transition-colors duration-300">
                   Empowering Women, Building Nation
                 </p>
               </div>
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex items-center space-x-1">
+            <nav className="hidden lg:flex items-center space-x-1 p-2">
               {navItems.map((item) => (
                 <div key={item.path} className="relative">
                   {item.dropdown ? (
                     <button 
-                      className="flex items-center px-4 py-2 text-gray-700 font-medium rounded-lg transition-all duration-300 hover:bg-blue-50 hover:text-blue-600 hover:shadow-md group"
+                      className="flex items-center px-4 py-2 text-gray-700 font-medium rounded-lg transition-all duration-300  hover:text-blue-600 hover:shadow-md group"
                       onClick={() => toggleDropdown('about')}
                       onMouseEnter={() => {
                         setHoveredNav('about');
@@ -139,7 +142,7 @@ const Header = () => {
                   ) : (
                     <Link
                       to={item.path}
-                      className="relative px-4 py-2 text-gray-700 font-medium rounded-lg transition-all duration-300 hover:bg-blue-50 hover:text-blue-600 hover:shadow-md group"
+                      className="relative px-4 py-2 text-gray-700 font-medium rounded-lg transition-all duration-300  hover:text-blue-600 hover:shadow-md group"
                       onMouseEnter={() => setHoveredNav(item.path)}
                       onMouseLeave={() => setHoveredNav(null)}
                     >
@@ -153,7 +156,7 @@ const Header = () => {
                   {/* About Dropdown */}
                   {item.dropdown && activeDropdown === 'about' && (
                     <div 
-                      className="absolute top-full left-0 mt-2 w-56 bg-white shadow-2xl rounded-xl py-3 z-50 border border-green-100 animate-fadeIn"
+                      className="absolute top-full left-0 mt-2 w-56 bg-white shadow-2xl rounded-xl py-3 z-50 border border-blue-100 animate-fadeIn"
                       onMouseEnter={() => setActiveDropdown('about')}
                       onMouseLeave={() => setActiveDropdown(null)}
                     >
@@ -161,9 +164,9 @@ const Header = () => {
                         <Link
                           key={dropdownItem.path}
                           to={dropdownItem.path}
-                          className="flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-green-50 hover:to-emerald-50 hover:text-green-600 transition-all duration-300 group border-l-4 border-transparent hover:border-green-400"
+                          className="flex items-center px-4 py-3 text-gray-600 hover:bg-gradient-to-r hover:from-blue-50 hover:to-pink-50 hover:text-blue-600 transition-all duration-300 group border-l-4 border-transparent hover:border-green-400"
                         >
-                          <FaHeart className="text-green-400 text-xs mr-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-125" />
+                          <FaHeart className="text-blue-400 text-xs mr-3 opacity-0 group-hover:opacity-100 transition-all duration-300 transform group-hover:scale-125" />
                           <span className="group-hover:translate-x-2 transition-transform duration-300">
                             {dropdownItem.label}
                           </span>
@@ -174,16 +177,7 @@ const Header = () => {
                 </div>
               ))}
 
-              {/* Donate Button */}
-              <Link 
-                to="/donate" 
-                className="ml-4 bg-gradient-to-r from-purple-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white px-6 py-2 rounded-full font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-lg flex items-center gap-2 group"
-                onMouseEnter={() => setHoveredNav('donate')}
-                onMouseLeave={() => setHoveredNav(null)}
-              >
-                <FaHeart className="group-hover:scale-110 group-hover:rotate-12 transition-transform duration-300" />
-                <span>Donate</span>
-              </Link>
+              
             </nav>
 
             {/* Mobile Menu Button */}
