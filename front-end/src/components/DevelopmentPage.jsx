@@ -135,10 +135,12 @@ export default function DevelopmentPage() {
             Support our IGA initiatives. Get trained, volunteer, or partner with EWF to expand
             opportunities for women across Ethiopia.
           </p>
-          <button
+          <button 
             className="px-8 py-3 bg-indigo-600 text-white font-medium rounded-full hover:bg-indigo-700 transition"
           >
+            <a href='/contact'>
             Get Involved
+            </a>
           </button>
         </motion.section>
       </div>

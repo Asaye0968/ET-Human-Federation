@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import hero1 from "../assets/women.jpg";
-import hero2 from "../assets/women2.jpg";
-import hero3 from "../assets/women.jpg";
+import hero1 from "../assets/slideone.jpg";
+import hero2 from "../assets/slide11.jpg";
+import hero3 from "../assets/slidethree.jpg";
 import heroIcon from "../assets/hero-icon.png";
 
 const HeroSection = () => {
@@ -129,7 +129,7 @@ const HeroSection = () => {
             >
               <motion.a
                 href="/history"
-                className="bg-amber-500 hover:bg-amber-600 text-white px-8 py-4 lg:px-12 lg:py-5 rounded-full font-semibold text-lg inline-block shadow-2xl transition-all duration-300 border-2 border-amber-400"
+                className="bg-blue-500 hover:bg-blue-800 text-white px-8 py-4 lg:px-12 lg:py-5 rounded-full font-semibold text-lg inline-block shadow-2xl transition-all duration-300 border-2 border-blue-400"
                 whileHover={{ scale: 1.05, y: -2 }}
                 whileTap={{ scale: 0.95 }}
               >

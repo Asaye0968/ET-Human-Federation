@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import img1 from "../assets/women.jpg"; // Replace with your image path
-import img2 from "../assets/women2.jpg"; // Replace with your image path
+import img1 from "../assets/r1.jpg"; // Replace with your image path
+import img2 from "../assets/r2.jpg"; // Replace with your image path
 
 export default function WhoWeAre() {
   const [showFull, setShowFull] = useState(false);
@@ -62,7 +62,7 @@ export default function WhoWeAre() {
         <AnimatePresence>
           {showFull && (
             <motion.div
-              className="mt-10 bg-gray-50 border border-gray-200 rounded-2xl shadow-sm p-8"
+              className="mt-10 bg-purple-50 border border-gray-200 rounded-2xl shadow-sm p-8"
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 40 }}

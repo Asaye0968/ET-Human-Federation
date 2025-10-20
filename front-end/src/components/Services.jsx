@@ -1,82 +1,56 @@
-import React from "react";
-import { motion, useAnimation } from "framer-motion";
-import { 
-  FaHandsHelping, 
-  FaChalkboardTeacher, 
-  FaMoneyBillWave, 
-  FaHeartbeat, 
-  FaBookOpen, 
-  FaGavel, 
-  FaUsers, 
-  FaFirstAid
-} from "react-icons/fa";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
+import { FaHandsHelping, FaChalkboardTeacher, FaMoneyBillWave, FaHeartbeat, FaBookOpen, FaGavel, FaUsers, FaFirstAid } from "react-icons/fa";
 
 const services = [
-  { icon: FaHandsHelping, title: "Advocacy for Women's Rights", description: "Promoting and protecting women's rights through strategic advocacy and policy influence for gender equality.", gradient: ["#8B5CF6", "#3B82F6"] },
-  { icon: FaChalkboardTeacher, title: "Capacity Building", description: "Comprehensive training programs to enhance leadership skills and professional development for women.", gradient: ["#059669", "#14B8A6"] },
-  { icon: FaMoneyBillWave, title: "Economic Empowerment", description: "Sustainable economic initiatives and financial literacy programs for women's financial independence.", gradient: ["#D97706", "#F59E0B"] },
-  { icon: FaHeartbeat, title: "Health & Well-being", description: "Holistic health programs focusing on maternal care, mental health, and preventive healthcare.", gradient: ["#E11D48", "#EC4899"] },
-  { icon: FaBookOpen, title: "Educational Support", description: "Scholarships, literacy programs, and educational resources to bridge the gender gap in education.", gradient: ["#6366F1", "#A78BFA"] },
-  { icon: FaGavel, title: "Legal Aid Services", description: "Professional legal assistance and support for women facing discrimination and legal challenges.", gradient: ["#374151", "#6B7280"] },
-  { icon: FaUsers, title: "Community Development", description: "Community-led projects that foster social cohesion and sustainable development initiatives.", gradient: ["#06B6D4", "#3B82F6"] },
-  { icon: FaFirstAid, title: "Emergency Response", description: "Rapid response systems and support services for women in crisis situations and emergencies.", gradient: ["#DC2626", "#F43F5E"] },
+  { icon: FaHandsHelping, title: "Advocacy", description: "Promoting women's rights.", gradient: ["#8B5CF6", "#3B82F6"] },
+  { icon: FaChalkboardTeacher, title: "Capacity Building", description: "Leadership and professional training.", gradient: ["#059669", "#14B8A6"] },
+  { icon: FaMoneyBillWave, title: "Economic Empowerment", description: "Financial literacy initiatives.", gradient: ["#D97706", "#F59E0B"] },
+  { icon: FaHeartbeat, title: "Health & Well-being", description: "Maternal and mental health programs.", gradient: ["#E11D48", "#EC4899"] },
+  { icon: FaBookOpen, title: "Educational Support", description: "Scholarships and literacy programs.", gradient: ["#6366F1", "#A78BFA"] },
+  { icon: FaGavel, title: "Legal Aid", description: "Support for women facing discrimination.", gradient: ["#374151", "#6B7280"] },
+  { icon: FaUsers, title: "Community Development", description: "Fostering social cohesion.", gradient: ["#06B6D4", "#3B82F6"] },
+  { icon: FaFirstAid, title: "Emergency Response", description: "Rapid crisis support.", gradient: ["#DC2626", "#F43F5E"] },
 ];
 
-const containerVariants = { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { staggerChildren: 0.15 } } };
-const cardVariants = { hidden: { opacity: 0, y: 30, scale: 0.95 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6 } } };
+export default function ServicesHomepage() {
+  const [visibleCount, setVisibleCount] = useState(4);
 
-export default function Services() {
+  const handleLoadMore = () => {
+    setVisibleCount((prev) => Math.min(prev + 4, services.length));
+  };
+
   return (
-    <section className="py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Header */}
-        <div className="text-center mb-20">
-          <motion.h2 className="text-5xl font-light text-gray-900 mb-6 tracking-tight"
-            initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
-          >
-            Our <span className="font-semibold text-gray-900">Services</span>
-          </motion.h2>
-          <motion.div className="w-20 h-0.5 bg-gradient-to-r from-gray-400 to-gray-600 mx-auto mb-8"
-            initial={{ width: 0 }} whileInView={{ width: 80 }} transition={{ duration: 1, delay: 0.3 }}
-          />
-          <motion.p className="text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed font-light"
-            initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.5 }}
-          >
-            Empowering women through comprehensive programs designed to create lasting impact and sustainable development in communities across Ethiopia.
-          </motion.p>
-        </div>
-
-        {/* Services Grid */}
-        <motion.div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8"
-          variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }}
-        >
-          {services.map((service, index) => {
-            const Icon = service.icon;
-            return (
-              <motion.div key={index} variants={cardVariants} whileHover={{ y: -10, scale: 1.03 }} className="group relative">
-                <div className="relative bg-white rounded-2xl p-8 border border-gray-200 hover:border-gray-300 transition-all duration-500 flex flex-col items-center text-center shadow-md hover:shadow-2xl overflow-hidden h-full">
-
-                  {/* Animated Gradient Icon */}
-                  <motion.div className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg mb-6"
-                    style={{ background: `linear-gradient(45deg, ${service.gradient[0]}, ${service.gradient[1]})` }}
-                    animate={{ backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"] }}
-                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                  >
-                    <Icon className="w-7 h-7 text-white" />
-                  </motion.div>
-
-                  {/* Content */}
-                  <h3 className="text-xl font-semibold text-gray-900 mb-3 transition-colors duration-300 group-hover:text-gray-800">{service.title}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{service.description}</p>
-
-                  {/* Bottom hover line */}
-                  <div className="absolute bottom-6 left-8 right-8 h-0.5 bg-gradient-to-r from-transparent via-gray-300 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                </div>
-              </motion.div>
-            );
-          })}
-        </motion.div>
+    <section className="py-20 bg-white">
+      <div className="text-center mb-12">
+        <h2 className="text-4xl font-bold text-purple-700 mb-3">Our Services</h2>
+        <p className="text-gray-600 max-w-2xl mx-auto">
+          Key programs designed to empower women and strengthen communities across Ethiopia.
+        </p>
       </div>
+
+      <motion.div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {services.slice(0, visibleCount).map((service, i) => {
+          const Icon = service.icon;
+          return (
+            <motion.div key={i} whileHover={{ y: -5, scale: 1.03 }} className="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center">
+              <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `linear-gradient(135deg, ${service.gradient[0]}, ${service.gradient[1]})` }}>
+                <Icon className="w-7 h-7 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-purple-600 mb-2">{service.title}</h3>
+              <p className="text-gray-600 text-sm">{service.description}</p>
+            </motion.div>
+          );
+        })}
+      </motion.div>
+
+      {visibleCount < services.length && (
+        <div className="text-center mt-12">
+          <button onClick={handleLoadMore} className="bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300">
+            Load More
+          </button>
+        </div>
+      )}
     </section>
   );
 }
