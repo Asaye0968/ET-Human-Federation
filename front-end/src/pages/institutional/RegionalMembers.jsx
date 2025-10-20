@@ -1,13 +1,30 @@
-// src/pages/members/RegionalMembers.jsx
 import React from "react";
 import { FaUsers, FaMapMarkerAlt, FaPenFancy, FaBalanceScale } from "react-icons/fa";
+import img2 from'../../assets/r25.jpg'
+import img1 from'../../assets/r24.jpg'
+import img3 from'../../assets/r23.jpg'
+import img4 from'../../assets/r22.jpg'
+import img5 from'../../assets/r21.jpg'
+import img6 from'../../assets/r20.jpg'
+import img7 from'../../assets/r19.jpg'
+import img8 from'../../assets/r17.jpg'
+import img9 from'../../assets/r16.jpg'
+import img10 from'../../assets/r15.jpg'
+import img11 from'../../assets/r14.jpg'
+import img12 from'../../assets/r13.jpg'
+import img13 from'../../assets/r12.jpg'
+import img14 from'../../assets/r10.jpg'
+import img15 from'../../assets/r9.jpg'
+import { image } from "framer-motion/client";
+
 
 const regions = [
   { 
     id: 1,
     name: "Addis Ababa Women Association", 
     description: "Active association supporting women empowerment programs in the capital city.",
-    image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=500&q=80",
+    // image: "https://images.unsplash.com/photo-1593081891731-fda0877988da?auto=format&fit=crop&w=500&q=80", // Addis Ababa cityscape
+    image:img2,
     subAssociations: [
       { name: "Ethiopian Women Writer Association", icon: FaPenFancy },
       { name: "Ethiopian Women Lawyer Association", icon: FaBalanceScale }
@@ -17,73 +34,89 @@ const regions = [
     id: 2,
     name: "Dire Dawa Region Women Association", 
     description: "Strengthening local women networks and resource access in Dire Dawa.",
-    image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=500&q=80"
+    // image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=500&q=80", // Ethiopian market
+    image:img1,
   },
   { 
     id: 3,
     name: "Afar Region Women Association", 
     description: "Focused on education and health initiatives for women and girls in Afar region.",
-    image: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=500&q=80"
+    // image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=500&q=80", // Ethiopian landscape
+        image:img3,
+
   },
   { 
     id: 4,
     name: "Somali Regional Women Association", 
     description: "Improving literacy and vocational opportunities for women in Somali region.",
-    image: "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?auto=format&fit=crop&w=500&q=80"
+    // image: "https://images.unsplash.com/photo-1523805009345-7448845a9e53?auto=format&fit=crop&w=500&q=80", // African women
+        image:img4,
+
   },
   { 
     id: 5,
     name: "Benishangul Gumuz Region Women Association", 
     description: "Community development and advocacy for women's rights in Benishangul Gumuz.",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=500&q=80"
+    // image: "https://images.unsplash.com/photo-1551818250-8e0d0d5f096c?auto=format&fit=crop&w=500&q=80", // Rural community
+        image:img5,
+
   },
   { 
     id: 6,
     name: "Amhara Region Women Association", 
     description: "Promotes economic empowerment and vocational training for women in Amhara.",
-    image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=500&q=80"
+    // image: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=500&q=80", // Cultural scene
+    image:img6,
   },
   { 
     id: 7,
     name: "Gambella Region Women Association", 
     description: "Implementing peace-building and social cohesion programs in Gambella.",
-    image: "https://images.unsplash.com/photo-1464822759844-d62ed8fbfcd6?auto=format&fit=crop&w=500&q=80"
+    // image: "https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=500&q=80", // Community
+        image:img7,
+
   },
   { 
     id: 8,
     name: "Hareri Region Women Association", 
     description: "Supporting cultural and educational initiatives for women in Hareri region.",
-    image: "https://images.unsplash.com/photo-1475924156734-496f6cac6ec1?auto=format&fit=crop&w=500&q=80"
+    image:img8,
   },
   { 
     id: 9,
     name: "South Ethiopia Women Association", 
     description: "Focusing on inclusive development and community empowerment in Southern regions.",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=500&q=80"
+    image:img9,
   },
   { 
     id: 10,
     name: "Tigray Region Women Association", 
     description: "Supporting women-led entrepreneurship and economic growth in Tigray.",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=500&q=80"
+    image:img10,
   },
   { 
     id: 11,
     name: "Central Ethiopia Women Association", 
     description: "Empowering women through various development initiatives in Central Ethiopia.",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=500&q=80"
+    image:img11,
   },
   { 
     id: 12,
     name: "Sidama Region Women Association", 
     description: "Promotes youth and women leadership programs in Sidama region.",
-    image: "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=500&q=80"
+    image:img12,
   },
   { 
     id: 13,
     name: "Southwest Region Women Association", 
     description: "Encouraging education and social participation for women in Southwest region.",
-    image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=500&q=80"
+    image:img13,
+  },
+   { 
+    id: 14,
+    name: "Afar Region Women Association", 
+    description: "Encouraging education and social participation for women in Southwest region.",
+    image:img14,
   }
 ];
 
@@ -106,12 +139,12 @@ const RegionalMembers = () => {
               Regional Members
             </h1>
             <p className="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
-              Ethiopian Women Federation's 14 regional associations working together for women empowerment across Ethiopia.
+              Ethiopian Women Federation's 13 regional associations working together for women empowerment across Ethiopia.
             </p>
             <div className="mt-6 flex items-center justify-center gap-6">
               <div className="flex items-center gap-2">
                 <FaUsers className="text-2xl" />
-                <span className="text-xl font-semibold">14 Regions</span>
+                <span className="text-xl font-semibold">13 Regions</span>
               </div>
               <div className="flex items-center gap-2">
                 <FaMapMarkerAlt className="text-2xl" />
@@ -190,7 +223,7 @@ const RegionalMembers = () => {
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div>
-              <div className="text-3xl md:text-4xl font-bold text-purple-600 mb-2">14</div>
+              <div className="text-3xl md:text-4xl font-bold text-purple-600 mb-2">13</div>
               <div className="text-gray-600 font-medium">Regional Associations</div>
             </div>
             <div>
@@ -225,12 +258,6 @@ const RegionalMembers = () => {
             >
               Get Involved
             </a>
-            {/* <a
-              href="/membership"
-              className="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition transform hover:scale-105"
-            >
-              Become a Member
-            </a> */}
           </div>
         </div>
       </section>

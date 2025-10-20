@@ -131,7 +131,7 @@ const Mission = () => {
                     <div className="flex items-center justify-between">
                       <span className="text-blue-600 font-semibold">{area.stats}</span>
                       <Link 
-                        to={`/${area.title.toLowerCase().replace(/\s+/g, '-')}`}
+                        to={'/goal'}
                         className="text-blue-500 hover:text-blue-700 font-semibold text-sm"
                       >
                         Learn more →
