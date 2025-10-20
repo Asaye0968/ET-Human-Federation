@@ -32,7 +32,8 @@ import img28 from "../assets/r28.jpg";
 import img29 from "../assets/r29.jpg";
 import img30 from "../assets/r30.jpg";
 
-
+// Import hero background image
+import heroBg from "../assets/slide11.jpg"; // Add your hero background image
 
 const ResourceLibrary = () => {
   const [resources, setResources] = useState([]);
@@ -41,6 +42,8 @@ const ResourceLibrary = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [loading, setLoading] = useState(true);
+  const [downloading, setDownloading] = useState({});
+
   // Sample resource data with images
   const sampleResources = [
     {
@@ -50,51 +53,48 @@ const ResourceLibrary = () => {
       image: imgone,
       type: "pdf",
       downloads: 245,
-      views: 1200
+      views: 1200,
+      fileSize: "2.4 MB"
     },
     {
       id: 2,
       title: "Leadership Training Manual",
       category: "training",
       image: img2,
-
-      // image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=500&q=80",
       type: "pdf",
       downloads: 189,
-      views: 890
+      views: 890,
+      fileSize: "1.8 MB"
     },
     {
       id: 3,
       title: "Gender Equality Research",
       category: "research",
       image: img3,
-
-      // image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=500&q=80",
       type: "pdf",
       downloads: 312,
-      views: 1500
+      views: 1500,
+      fileSize: "3.1 MB"
     },
     {
       id: 4,
       title: "Small Business Success Stories",
       category: "success",
-            image: img4,
-
-      // image: "https://images.unsplash.com/photo-1565688534245-05d6b5be184a?auto=format&fit=crop&w=500&q=80",
+      image: img4,
       type: "video",
       downloads: 167,
-      views: 780
+      views: 780,
+      fileSize: "15.2 MB"
     },
     {
       id: 5,
       title: "Financial Literacy Handbook",
       category: "economic",
-            image: img5,
-
-      // image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=500&q=80",
+      image: img5,
       type: "pdf",
       downloads: 278,
-      views: 1100
+      views: 1100,
+      fileSize: "2.7 MB"
     },
     {
       id: 6,
@@ -103,7 +103,8 @@ const ResourceLibrary = () => {
       image: img6,
       type: "pdf",
       downloads: 198,
-      views: 920
+      views: 920,
+      fileSize: "1.9 MB"
     },
     {
       id: 7,
@@ -112,7 +113,8 @@ const ResourceLibrary = () => {
       image: img7,
       type: "pdf",
       downloads: 156,
-      views: 680
+      views: 680,
+      fileSize: "2.1 MB"
     },
     {
       id: 8,
@@ -121,7 +123,8 @@ const ResourceLibrary = () => {
       image: img8,
       type: "video",
       downloads: 223,
-      views: 1050
+      views: 1050,
+      fileSize: "12.5 MB"
     },
     {
       id: 9,
@@ -130,7 +133,8 @@ const ResourceLibrary = () => {
       image: img9,
       type: "pdf",
       downloads: 334,
-      views: 1600
+      views: 1600,
+      fileSize: "3.3 MB"
     },
     {
       id: 10,
@@ -139,7 +143,8 @@ const ResourceLibrary = () => {
       image: img10,
       type: "pdf",
       downloads: 289,
-      views: 1350
+      views: 1350,
+      fileSize: "2.9 MB"
     },
     {
       id: 11,
@@ -148,7 +153,8 @@ const ResourceLibrary = () => {
       image: img11,
       type: "image",
       downloads: 145,
-      views: 720
+      views: 720,
+      fileSize: "4.2 MB"
     },
     {
       id: 12,
@@ -157,7 +163,8 @@ const ResourceLibrary = () => {
       image: img12,
       type: "pdf",
       downloads: 176,
-      views: 810
+      views: 810,
+      fileSize: "1.7 MB"
     },
     {
       id: 13,
@@ -166,7 +173,8 @@ const ResourceLibrary = () => {
       image: img13,
       type: "pdf",
       downloads: 201,
-      views: 950
+      views: 950,
+      fileSize: "2.0 MB"
     },
     {
       id: 14,
@@ -175,7 +183,8 @@ const ResourceLibrary = () => {
       image: img14,
       type: "video",
       downloads: 189,
-      views: 890
+      views: 890,
+      fileSize: "18.3 MB"
     },
     {
       id: 15,
@@ -184,7 +193,8 @@ const ResourceLibrary = () => {
       image: img15,
       type: "pdf",
       downloads: 267,
-      views: 1250
+      views: 1250,
+      fileSize: "2.6 MB"
     },
     {
       id: 16,
@@ -193,7 +203,8 @@ const ResourceLibrary = () => {
       image: img16,
       type: "pdf",
       downloads: 312,
-      views: 1480
+      views: 1480,
+      fileSize: "3.1 MB"
     },
     {
       id: 17,
@@ -202,7 +213,8 @@ const ResourceLibrary = () => {
       image: img17,
       type: "image",
       downloads: 134,
-      views: 650
+      views: 650,
+      fileSize: "5.8 MB"
     },
     {
       id: 18,
@@ -211,7 +223,8 @@ const ResourceLibrary = () => {
       image: img18,
       type: "pdf",
       downloads: 228,
-      views: 1020
+      views: 1020,
+      fileSize: "2.2 MB"
     },
     {
       id: 19,
@@ -220,7 +233,8 @@ const ResourceLibrary = () => {
       image: img19,
       type: "pdf",
       downloads: 295,
-      views: 1400
+      views: 1400,
+      fileSize: "2.9 MB"
     },
     {
       id: 20,
@@ -229,7 +243,8 @@ const ResourceLibrary = () => {
       image: img20,
       type: "pdf",
       downloads: 178,
-      views: 830
+      views: 830,
+      fileSize: "1.8 MB"
     },
     {
       id: 21,
@@ -238,7 +253,8 @@ const ResourceLibrary = () => {
       image: img21,
       type: "pdf",
       downloads: 245,
-      views: 1150
+      views: 1150,
+      fileSize: "2.4 MB"
     },
     {
       id: 22,
@@ -247,7 +263,8 @@ const ResourceLibrary = () => {
       image: img22,
       type: "video",
       downloads: 156,
-      views: 740
+      views: 740,
+      fileSize: "14.7 MB"
     },
     {
       id: 23,
@@ -256,7 +273,8 @@ const ResourceLibrary = () => {
       image: img23,
       type: "pdf",
       downloads: 289,
-      views: 1320
+      views: 1320,
+      fileSize: "2.8 MB"
     },
     {
       id: 24,
@@ -265,61 +283,68 @@ const ResourceLibrary = () => {
       image: img24,
       type: "pdf",
       downloads: 201,
-      views: 910
+      views: 910,
+      fileSize: "2.0 MB"
     },
     {
       id: 25,
-      title: "Legal Aid Services Directory",
-      category: "legal",
+      title: "Microfinance Opportunities",
+      category: "economic",
       image: img25,
       type: "pdf",
-      downloads: 201,
-      views: 910
+      downloads: 234,
+      views: 1100,
+      fileSize: "2.3 MB"
     },
     {
       id: 26,
-      title: "Legal Aid Services Directory",
-      category: "legal",
+      title: "Childcare Support Programs",
+      category: "health",
       image: img26,
       type: "pdf",
-      downloads: 201,
-      views: 910
+      downloads: 187,
+      views: 850,
+      fileSize: "1.9 MB"
     },
     {
       id: 27,
-      title: "Legal Aid Services Directory",
-      category: "legal",
+      title: "Networking Event Photos",
+      category: "events",
       image: img27,
-      type: "pdf",
-      downloads: 201,
-      views: 910
+      type: "image",
+      downloads: 156,
+      views: 720,
+      fileSize: "6.1 MB"
     },
     {
       id: 28,
-      title: "Legal Aid Services Directory",
-      category: "legal",
+      title: "Career Development Guide",
+      category: "training",
       image: img28,
       type: "pdf",
-      downloads: 201,
-      views: 910
+      downloads: 278,
+      views: 1250,
+      fileSize: "2.7 MB"
     },
     {
       id: 29,
-      title: "Legal Aid Services Directory",
-      category: "legal",
+      title: "Women in Leadership Study",
+      category: "research",
       image: img29,
       type: "pdf",
-      downloads: 201,
-      views: 910
+      downloads: 198,
+      views: 920,
+      fileSize: "2.0 MB"
     },
     {
       id: 30,
-      title: "Legal Aid Services Directory",
-      category: "legal",
+      title: "Community Workshop Materials",
+      category: "training",
       image: img30,
       type: "pdf",
-      downloads: 201,
-      views: 910
+      downloads: 223,
+      views: 1050,
+      fileSize: "2.2 MB"
     }
   ];
 
@@ -358,6 +383,51 @@ const ResourceLibrary = () => {
     
     setDisplayedResources(filtered.slice(0, visibleCount));
   }, [resources, searchTerm, selectedCategory, visibleCount]);
+
+  // Function to download image
+  const downloadImage = async (resource) => {
+    setDownloading(prev => ({ ...prev, [resource.id]: true }));
+    
+    try {
+      // Create a temporary anchor element
+      const link = document.createElement('a');
+      link.href = resource.image;
+      
+      // Get the file extension from the image source
+      const fileExtension = resource.image.split('.').pop();
+      
+      // Set the download attribute with a proper filename
+      link.download = `${resource.title.replace(/\s+/g, '_')}.${fileExtension}`;
+      
+      // Append to body, click, and remove
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      // Simulate download delay
+      setTimeout(() => {
+        setDownloading(prev => ({ ...prev, [resource.id]: false }));
+        
+        // Update download count (in a real app, this would be an API call)
+        setResources(prev => 
+          prev.map(r => 
+            r.id === resource.id 
+              ? { ...r, downloads: r.downloads + 1 }
+              : r
+          )
+        );
+      }, 1000);
+      
+    } catch (error) {
+      console.error('Download failed:', error);
+      setDownloading(prev => ({ ...prev, [resource.id]: false }));
+    }
+  };
+
+  // Function to preview image
+  const previewImage = (resource) => {
+    window.open(resource.image, '_blank');
+  };
 
   const loadMore = () => {
     setVisibleCount(prev => prev + 12);
@@ -398,11 +468,20 @@ const ResourceLibrary = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 pt-2">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-blue-500 to-purple-600 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 text-center">
+      {/* Hero Section with Local Background Image */}
+      <section 
+        className="relative py-20 text-white overflow-hidden"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url(${heroBg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundAttachment: 'fixed'
+        }}
+      >
+        <div className="absolute inset-0 bg-black/40"></div>
+        <div className="relative max-w-7xl mx-auto px-4 text-center z-10">
           <div className="flex justify-center mb-6">
-            <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center">
+            <div className="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
               <FaBook className="text-3xl" />
             </div>
           </div>
@@ -410,11 +489,21 @@ const ResourceLibrary = () => {
           <p className="text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed">
             Access our comprehensive collection of training materials, research papers, and success stories
           </p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <div className="bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2">
+              <span className="font-semibold">{sampleResources.length}+</span> Resources Available
+            </div>
+            <div className="bg-white/20 backdrop-blur-sm rounded-lg px-4 py-2">
+              <span className="font-semibold">
+                {sampleResources.reduce((acc, curr) => acc + curr.downloads, 0)}+
+              </span> Total Downloads
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Search and Filter Section */}
-      <section className="py-8 bg-white shadow-sm">
+      <section className="py-8 bg-white shadow-sm sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex flex-col lg:flex-row gap-6 items-center justify-between">
             {/* Search Bar */}
@@ -468,17 +557,20 @@ const ResourceLibrary = () => {
             {displayedResources.map(resource => (
               <div
                 key={resource.id}
-                className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden"
+                className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 overflow-hidden group"
               >
                 {/* Image */}
                 <div className="relative h-48 overflow-hidden">
                   <img
                     src={resource.image}
                     alt={resource.title}
-                    className="w-full h-full object-cover hover:scale-105 transition duration-500"
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                   <div className="absolute top-3 right-3 bg-black/70 text-white px-2 py-1 rounded-full text-sm">
                     {getTypeIcon(resource.type)}
+                  </div>
+                  <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-gray-800 px-2 py-1 rounded-full text-xs font-medium">
+                    {resource.fileSize}
                   </div>
                 </div>
 
@@ -490,7 +582,7 @@ const ResourceLibrary = () => {
                     </span>
                   </div>
 
-                  <h3 className="font-semibold text-gray-800 mb-3 line-clamp-2">
+                  <h3 className="font-semibold text-gray-800 mb-3 line-clamp-2 leading-tight">
                     {resource.title}
                   </h3>
 
@@ -510,10 +602,32 @@ const ResourceLibrary = () => {
 
                   {/* Action Buttons */}
                   <div className="flex gap-2 mt-4">
-                    <button className="flex-1 bg-purple-500 text-white py-2 rounded-lg font-semibold hover:bg-purple-600 transition duration-300 text-sm">
-                      Download
+                    <button 
+                      onClick={() => downloadImage(resource)}
+                      disabled={downloading[resource.id]}
+                      className={`flex-1 flex items-center justify-center gap-2 py-2 rounded-lg font-semibold transition duration-300 text-sm ${
+                        downloading[resource.id] 
+                          ? 'bg-gray-400 cursor-not-allowed' 
+                          : 'bg-purple-500 hover:bg-purple-600 text-white'
+                      }`}
+                    >
+                      {downloading[resource.id] ? (
+                        <>
+                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+                          Downloading...
+                        </>
+                      ) : (
+                        <>
+                          <FaDownload />
+                          Download
+                        </>
+                      )}
                     </button>
-                    <button className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-300 text-sm">
+                    <button 
+                      onClick={() => previewImage(resource)}
+                      className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-300 text-sm flex items-center gap-2"
+                    >
+                      <FaEye />
                       Preview
                     </button>
                   </div>

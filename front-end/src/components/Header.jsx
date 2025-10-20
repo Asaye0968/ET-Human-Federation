@@ -115,7 +115,7 @@ const nav = [
     ],
   },
   {
-    label: "Peace Building",
+    label: "Peace Building & Democracy",
     key: "peace-building",
     dropdown: true,
     icon: FaBook,

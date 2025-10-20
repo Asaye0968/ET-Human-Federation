@@ -164,17 +164,16 @@ const InternationalDonors = () => {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link
-              to="/international-partnership"
+              to="/contact"
               className="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-lg"
             >
               Become a Partner
             </Link>
             <Link
-              to="/projects"
+              to="/mission"
               className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:scale-105"
             >
-              View Projects
-            </Link>
+learn more            </Link>
           </div>
         </div>
       </section>

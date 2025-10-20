@@ -163,11 +163,10 @@ const LocalDonors = () => {
               Partner With Us
             </Link>
             <Link
-              to="/donation-process"
+              to="/mission"
               className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-green-600 transition-all duration-300 transform hover:scale-105"
             >
-              Learn More
-            </Link>
+see our mission            </Link>
           </div>
         </div>
       </section>

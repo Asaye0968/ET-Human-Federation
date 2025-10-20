@@ -289,23 +289,23 @@ const SocialEnterprise = () => {
             Invest in our social enterprises and help create more economic opportunities for Ethiopian women.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
+            {/* <Link
               to="/investment-opportunities"
               className="bg-white text-blue-600 px-8 py-4 rounded-full font-semibold hover:bg-gray-100 transition-all duration-300 transform hover:scale-105 shadow-lg"
             >
               Investment Opportunities
-            </Link>
+            </Link> */}
             <Link
-              to="/partnership"
+              to="/contact"
               className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:scale-105"
             >
               Become a Partner
             </Link>
             <Link
-              to="/visit"
+              to="/vision"
               className="border-2 border-white text-white px-8 py-4 rounded-full font-semibold hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:scale-105"
             >
-              Visit Our Enterprises
+              Visit Our vision
             </Link>
           </div>
         </div>
